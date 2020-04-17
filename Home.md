@@ -1,1 +1,3 @@
 Welcome to the stream-chat-react-native wiki!
+
+* [Dev setup of library](https://github.com/GetStream/stream-chat-react-native/wiki/Dev-setup-for-contributing-to-the-library)
