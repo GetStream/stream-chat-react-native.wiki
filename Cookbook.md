@@ -69,7 +69,7 @@ e.g.,
 So in this example we will override `handleDelete` prop:
 
 
-<img align="right" src="./images/2.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/2.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 ```js
 import { Alert } from 'react-native';
@@ -189,7 +189,7 @@ Here I am aiming for following styles:
   - Blue background
   - white colored text
 
-<img align="right" src="./images/6.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/6.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 ```js
 const MessageSimpleStyled = (props) => {
@@ -228,7 +228,7 @@ const MessageSimpleStyled = (props) => {
 
 In this example I will support only two reactions - Monkey face (🐵) and Lion (🦁)
 
-<img align="right" src="./images/7.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/7.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 ```js
 const MessageSimpleWithCustomReactions = (props) => (
@@ -300,7 +300,7 @@ First you want to disable/hide the original reaction selector. `MessageSimple` c
 UI component as prop - `ReactionList`. If you set this prop to null, then original reaction list and thus reaction selector
 will be hidden/disabled
 
-<img align="right" src="./images/8.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/8.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 ```js static
 const MessageWithoutReactionPicker = props => {
@@ -1029,7 +1029,7 @@ Please find list of all available FlatList props here - https://reactnative.dev/
 For image picker in our library, we use lightweight third party [react-native-image-picker](https://github.com/react-native-community/react-native-image-picker) library. It works perfectly for basic image picking functionality. Although if the image is heavy in size (e.g., photo taken by iPhone XS camera can be between 8-12 MB), it takes long to upload a picture on stream server. Thats when you will see ever-lasting loader on image being uploaded (as shown in following screenshot).
 
 <div style="display: inline">
-<img src="./images/1.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="margin-right: 30px" />
+<img src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/1.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="margin-right: 30px" />
 </div>
 
 Image compression is the solution here. But react-native-image-picker doesn't offer compression option. So we need to instead use [react-native-image-crop-picker](https://github.com/ivpusic/react-native-image-crop-picker) _(or you can implement your own functionality as well ofcourse)_
@@ -1140,12 +1140,12 @@ const CustomMessageComponent = (props) => {
 
 We provide MessageInput component OOTB which looks something like this:
 
-<img src="./images/3.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" />
+<img src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/3.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" />
 
 
 But your design may require a bit different layout or positioning of inner components, such as send button, attachment button or inputbox inself. One use case could be Slack (workplace chat application) style - where all the buttons are bellow the inputbox.
 
-<img src="./images/5.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" />
+<img src="https://github.com/GetStream/stream-chat-react-native/blob/master/docs/images/5.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" />
 
 Here I will show you how you can build above design with some small modifications to `MessageInput`
 
