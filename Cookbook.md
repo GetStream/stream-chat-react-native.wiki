@@ -1,3 +1,7 @@
+
+**NOTE** All the following examples have been tested for `stream-chat-react-native@0.x.x`. We will soon publish the cookbook for `stream-chat-react-native@1.x.x`
+
+
 - [How to customize message component](#how-to-customize-message-component)
 
     - [Show alert box with confirm/cancel buttons when message is deleted](#show-alert-box-with-confirmcancel-buttons-when-message-is-deleted)
