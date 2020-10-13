@@ -1,7 +1,4 @@
 
-**NOTE** All the following examples have been tested for `stream-chat-react-native@0.x.x`. We will soon publish the cookbook for `stream-chat-react-native@1.x.x`
-
-
 - [How to customize message component](#how-to-customize-message-component)
 
     - [Show alert box with confirm/cancel buttons when message is deleted](#show-alert-box-with-confirmcancel-buttons-when-message-is-deleted)
@@ -962,9 +959,9 @@ React native provides an in built component called `KeyboardAvoidingView`. This 
 
 To avoid this issue we built our own component - `KeyboardCompatibleView`. It contains simple logic - when keyboard is opened (which we can know from events of `Keyboard` module), adjust the height of Channel component and when keyboard is dismissed, then again adjust the height of Channel component accordingly. While building this component, we realized that it has certain limitations. e.g., Keyboard module on emits the event keyboardDidHide, which means we can only adjust the height of Channel component after dismissal of keyboard has already started (which results in white gap between keyboard and Channel component during keyboard dismissal)
 
-There are few customizations you can do regarding the keyboard behaviour (min required sdk version - `0.6.6`)
+There are few customizations you can do regarding the keyboard behaviour
 
-### For stream-chat-react-native@1.3.x
+### For stream-chat-react-native = 1.3.x
 
 In this version of stream-chat-react-native, KeyboardCompatibleView is prety much the same as [KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) from react-native, with some fixes for app state. You can provide following props to Channel component:
 
