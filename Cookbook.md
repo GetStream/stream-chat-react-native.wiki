@@ -960,7 +960,44 @@ To avoid this issue we built our own component - `KeyboardCompatibleView`. It co
 
 There are few customizations you can do regarding the keyboard behaviour (min required sdk version - `0.6.6`)
 
-### Changing the animation duration/time of height adjustment of MessageList
+### For stream-chat-react-native@1.3.x
+
+In this version of stream-chat-react-native, KeyboardCompatibleView is prety much the same as [KeyboardAvoidingView](https://reactnative.dev/docs/keyboardavoidingview) from react-native, with some fixes for app state. You can provide following props to Channel component:
+
+- `keyboardBehavior` - 'padding' | 'position' | 'height'
+- `keyboardVerticalOffset` - number
+- `disableKeyboardCompatibleView` - boolean
+
+Or you can also customize the underlying KeyboardCompatibleView component as well:
+
+```js
+import { KeyboardCompatibleView } from 'stream-chat-react-native';
+
+// Define a custom keyboard view
+const CustomKeyboardCompatibleView = ({children}) => (
+    <KeyboardCompatibleView
+      // You will need to fine-tune following keyboardVerticalOffset
+      // as per your app UI
+      // For iOS - its the height of your input box
+      // For android - its some negative number, 
+      keyboardVerticalOffset={Platform.OS === 'ios' ? 86.5 : -300}
+      behavior={Platform.OS === 'ios' ? 'padding' : 'position'}>
+      {children}
+    </KeyboardCompatibleView>
+  );
+
+// When you render the chat component
+<Chat client={chatClient}>
+  <Channel
+    KeyboardCompatibleView={CustomizedKeyboardView}
+    ...
+  />
+</Chat>
+```
+
+### For stream-chat-react-native < 1.2.x
+
+#### Changing the animation duration/time of height adjustment of MessageList
 
 You can pass the custom component as prop - `KeyboardCompatibleView` to channel component. Add the custom animation duration
 to `KeyboardCompatibleView` using props `keyboardDismissAnimationDuration` and `keyboardOpenAnimationDuration`, and pass it to `Channel` component (as done in following example):
@@ -983,7 +1020,7 @@ const CustomizedKeyboardView = props => (
 </Chat>
 ```
 
-### Disable KeyboardCompatibleView and use KeyboardAvoidingView from react-native
+#### Disable KeyboardCompatibleView and use KeyboardAvoidingView from react-native
 
 You can disable `KeyboardCompatibleView` by using prop `disableKeyboardCompatibleView` on `Channel` component.
 
