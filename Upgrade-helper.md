@@ -75,10 +75,45 @@
     
       `closeThread`, `loadMoreThread`, `openThread`, `thread`, `threadHasMore`, `threadLoadingMore`, `threadMessages`
 
-### miscellaneous prop changes 
+## renderText Function
 
-... in progress
+- The `renderText` function utilized in the `MessageTextContainer` component now accepts a single object containing `markdownRules`, `markdownStyles`, and `message`. Previously each value was a separate function parameter.
 
+### Miscellaneous prop changes 
+
+*Channel*
+- added `additionalKeyboardAvoidingViewProps` prop to allow custom keyboard props
+
+*ChannelListMessenger*
+- remove `setActiveChannel` prop
+
+*ChannelPreviewMessenger*
+- renamed the `latestMessage` prop to `latestMessagePreview`. This name change is more semantic to what the prop does and reduces confusion with the `lastMessage` prop
+
+*MessageList*
+- Dropped support for the `MessageList` component's `onMessageTouch` prop. Please use the `onPress` prop on the `MessageSimple` component to perform an action on touch of a message.
+
+- Dropped support for the following `MessageList` props:
+  - `dateSeparator` (use DateSeparator instead)
+  - `headerComponent` (use HeaderComponent instead)
+
+*MessageSimple* 
+
+- Dropped support for the `Message` component's `readOnly` prop. Please use the `disabled` value from the `ChannelContext` instead.
+
+*MessageContent*
+- removed `retrySendMessage` prop in favor of `retrySendMessage` within `MessagesContext`
+
+*MessageInput*
+- remove `parent` prop to `parent_id` as it needs to be just an id string instead of the entire parent object
+- add `setInputRef` prop to actually allow forwarding of the TextInput ref controls
+
+*MessageSystem*
+- add `formatDate` prop to allow custom date formatting
+
+*FileIploadPreview*
+- dropped support for the `fileUploadPreview.dismissText` theme value
+- added support for `fileUploadPreview.dismiss`, `fileUploadPreview.dismissImage`, and `fileUploadPreview.imageContainer` theme values
 
 ## Upgrade from 1.2.x to 1.3.x:
   - 1.3.x replaced native dependency support for react-native-image-picker in favor of react-native-image-crop-picker for multi-image selection capabilities
