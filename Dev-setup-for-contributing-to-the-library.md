@@ -35,23 +35,7 @@ repoDir + '/stream-chat-react-native/examples/NativeMessaging/.*',
 
 If they are not, please do the necessary changes here.
 
-6. Once all the above steps are in place, start the bundler in cloned directory:
-
-```
-cd stream-chat-react-native
-yarn; yarn start
-```
-
-also in native-package
-
-```
-cd stream-chat-react-native/native-package
-yarn; yarn start
-```
-
-7. Now clean install your app:
-
-5. Next clean install your app
+6. Next clean install your app
 
 ```
 rm -rf node_modules
