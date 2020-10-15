@@ -25,6 +25,10 @@
 
 - Expo 39 is now the lowest supported version from 2.x.x
 
+### Typescript
+
+This library has been moved to full typescript. Please check [Typescript doc](https://github.com/GetStream/stream-chat-react-native/wiki/Typescript-support) for details
+
 ### Keyboard changes
 
 - Changes to Keyboard functionality: Internally we use `KeyboardCompatibleView` component to sync Channel height according to keyboard state. As part of 1.3.x we updated have the implementation for `KeyboardCompatibleView`. Updated KeyboardCompatibleView's implentation is mostly same as [`KeyboardAvoidingView`](https://reactnative.dev/docs/keyboardavoidingview), with few additional fixes for app state (background | foreground). And thus, following props on Channel component won't be supported anymore:
