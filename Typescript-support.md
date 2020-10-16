@@ -62,7 +62,7 @@ The [TypeScript Example App](./examples/TypeScriptMessaging/App.tsx) shows how t
 In many cases the use of a single prop such as `client` or `channel` allows TypeScript to infer the generics on an element. In this case `LocalAttachmentType` is inferred from `channel` and passed to the props type for a custom Attachment component.
 
 <div style="display: inline">
-  <img src="./screenshots/TS-1.png" alt="TypeScript Image 1" width="900" border="1" />
+  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/TS-1.png" alt="TypeScript Image 1" width="900" border="1" />
 </div>
 
 Not all components use or are always provided a prop that can provide inference though. In these cases the generics must be applied to the component directly. `MessageList` for instance could have the previous generics applied to it.
@@ -87,7 +87,7 @@ Not all components use or are always provided a prop that can provide inference 
 This passes the generics through appropriately to custom components and other props, in this case the custom `Message` component would receive the generics.
 
 <div style="display: inline">
-  <img src="./screenshots/TS-2.png" alt="TypeScript Image 2" width="900" border="1" />
+  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/TS-2.png" alt="TypeScript Image 2" width="900" border="1" />
 </div>
 
 The context hooks provided also require generics to be applied to correctly type custom returns. `useChannelContext` for instance would have the previous generics applied to it to get a correctly typed return for `channel`.
