@@ -27,7 +27,7 @@
 
 ### Typescript
 
-This library has been moved to full typescript. Please check [Typescript doc](https://github.com/GetStream/stream-chat-react-native/wiki/Typescript-support) for details
+This library has been moved to full typescript. Please check [Typescript doc](https://github.com/GetStream/stream-chat-react-native/wiki/Typescript-support) for details. This change from a maintained definition file gives more accurate types but also has resulted in many type names changing. The 2.x.x type definitions should be used as the source of truth for the correct type names and typings.
 
 ### Keyboard changes
 
@@ -79,14 +79,35 @@ This library has been moved to full typescript. Please check [Typescript doc](ht
     
       `closeThread`, `loadMoreThread`, `openThread`, `thread`, `threadHasMore`, `threadLoadingMore`, `threadMessages`
 
-## renderText Function
+### renderText Function
 
 - The `renderText` function utilized in the `MessageTextContainer` component now accepts a single object containing `markdownRules`, `markdownStyles`, and `message`. Previously each value was a separate function parameter.
 
-### Miscellaneous prop changes 
+### Theming
+
+- The `style` prop to override the theme on components has been removed. By default the theme is provided via the `style` prop on the `Chat` component. To modify the theme at the component level the component should be wrapped in an additional `ThemeProvider`, which should be supplied the modifications via the prop `style`. These theme modifications will be merged with parent themes including `Chat` for encompassed child components. This change applies to modifying style on sent vs. received messages, a common use case for theme overrides. For this case it is suggested that the default `Chat` theme have the styling for the more common message type, often received messages for group chats, and the other message type(s) be wrapped in their own theme providers.
+
+```typescript
+if (isMyMessage(message)) {
+  return (
+    <ThemeProvider style={sentMessageStyles}>
+      <MessageSimple {...props} />
+    </ThemeProvider>
+  );
+} else {
+  return (
+    <MessageSimple {...props} />
+  );
+}
+```
+
+### Miscellaneous prop changes
+
+The shift to context hooks, removal of Higher Order Components, and addition of TypeScript in `2.x.x` results in many props changing. The `types` should be used as the source of truth for the correct props.
 
 *Channel*
 - added `additionalKeyboardAvoidingViewProps` prop to allow custom keyboard props
+- removed `client` as it is now provided via context
 
 *ChannelListMessenger*
 - remove `setActiveChannel` prop
@@ -94,12 +115,18 @@ This library has been moved to full typescript. Please check [Typescript doc](ht
 *ChannelPreviewMessenger*
 - renamed the `latestMessage` prop to `latestMessagePreview`. This name change is more semantic to what the prop does and reduces confusion with the `lastMessage` prop
 
+*FileIploadPreview*
+- dropped support for the `fileUploadPreview.dismissText` theme value
+- added support for `fileUploadPreview.dismiss`, `fileUploadPreview.dismissImage`, and `fileUploadPreview.imageContainer` theme values
+
 *MessageList*
 - Dropped support for the `MessageList` component's `onMessageTouch` prop. Please use the `onPress` prop on the `MessageSimple` component to perform an action on touch of a message.
 
 - Dropped support for the following `MessageList` props:
   - `dateSeparator` (use DateSeparator instead)
   - `headerComponent` (use HeaderComponent instead)
+
+- The `MessageSystem` prop goes on `MessageList` now and not other components that previously shared the `MessageUIComponentProps` type.
 
 *MessageSimple* 
 
@@ -115,9 +142,8 @@ This library has been moved to full typescript. Please check [Typescript doc](ht
 *MessageSystem*
 - add `formatDate` prop to allow custom date formatting
 
-*FileIploadPreview*
-- dropped support for the `fileUploadPreview.dismissText` theme value
-- added support for `fileUploadPreview.dismiss`, `fileUploadPreview.dismissImage`, and `fileUploadPreview.imageContainer` theme values
+*Thread*
+- remove `thread` and `threadMessages` as these are now supplied via context
 
 ## Upgrade from 1.2.x to 1.3.x:
   - 1.3.x replaced native dependency support for react-native-image-picker in favor of react-native-image-crop-picker for multi-image selection capabilities
