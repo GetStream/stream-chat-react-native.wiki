@@ -2,7 +2,7 @@
 
 ### Dependency changes:
 
-- Peer dependency of `react-native-image-picker` has been changed to [`react-native-image-crop-picker`](https://github.com/ivpusic/react-native-image-crop-picker) for following two reasons.
+- Peer dependency of `react-native-image-picker` has been changed to [`react-native-image-crop-picker`](https://github.com/ivpusic/react-native-image-crop-picker) for following two reasons:
 
     1. To fix the issue with image uploads - https://github.com/GetStream/stream-chat-react-native/issues/241
     2. `react-native-image-picker` didn't offer any option for image compression, which slows down uploads of heavy images.
@@ -18,8 +18,6 @@
     There are few additional changes that you need to do separately for iOS and android
     - For iOS - https://github.com/ivpusic/react-native-image-crop-picker#step-3
     - For android - https://github.com/ivpusic/react-native-image-crop-picker#android
-
-    There are two reasons for this change:
 
 - You will need to install https://github.com/LinusU/react-native-get-random-values and add this line `import 'react-native-get-random-values';` to your `index.js`
 
