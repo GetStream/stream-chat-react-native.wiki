@@ -79,7 +79,11 @@ This library has been moved to full typescript. Please check [Typescript doc](ht
 
 ### renderText Function
 
-- The `renderText` function utilized in the `MessageTextContainer` component now accepts a single object containing `markdownRules`, `markdownStyles`, and `message`. Previously each value was a separate function parameter.
+- The `renderText` function utilized in the `MessageTextContainer` component now accepts a single object containing `markdownRules`, `markdownStyles`, and `message`. Previously each value was a separate function parameter
+- Markdown use [simple-markdown](https://www.markdownguide.org/cheat-sheet/) to tokenize the entire text within a `message` object
+- That tokenized text is then passed through rendering [markdownRules](https://github.com/GetStream/react-native-simple-markdown/blob/next/src/rules.js) and given associated [markdownStyles](https://github.com/GetStream/react-native-simple-markdown/blob/next/src/styles.js)
+- Override any or all of the rendering rules by passing in your own `markdownRules`
+- Override any or all of the styles for markdown renders by passing in your own `markdownStyles` which have typescript definitions shown [here](https://github.com/GetStream/stream-chat-react-native/blob/1f767ad4f4d95544ba78eea7885b12c783197b24/src/styles/themeConstants.ts#L21:L58)
 
 ### Theming
 
