@@ -1,4 +1,3 @@
-
 - [How to customize message component](#how-to-customize-message-component)
 
     - [Show alert box with confirm/cancel buttons when message is deleted](#show-alert-box-with-confirmcancel-buttons-when-message-is-deleted)
