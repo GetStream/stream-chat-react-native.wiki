@@ -1,3 +1,9 @@
+**If you are using `stream-chat-react-native@2.x.x`, then please refer to [Cookbook (2.x.x)](https://github.com/GetStream/stream-chat-react-native/wiki/Cookbook-(2.x.x))**
+
+
+***
+
+
 - [How to customize message component](#how-to-customize-message-component)
 
     - [Show alert box with confirm/cancel buttons when message is deleted](#show-alert-box-with-confirmcancel-buttons-when-message-is-deleted)
