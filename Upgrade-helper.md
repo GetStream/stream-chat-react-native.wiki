@@ -2,6 +2,7 @@
 
 ### Dependency changes:
 
+#### Image picker
 - Peer dependency of `react-native-image-picker` has been changed to [`react-native-image-crop-picker`](https://github.com/ivpusic/react-native-image-crop-picker) for following two reasons:
 
     1. To fix the issue with image uploads - https://github.com/GetStream/stream-chat-react-native/issues/241
@@ -19,8 +20,10 @@
     - For iOS - https://github.com/ivpusic/react-native-image-crop-picker#step-3
     - For android - https://github.com/ivpusic/react-native-image-crop-picker#android
 
+#### react-native-get-random-values
 - You will need to install https://github.com/LinusU/react-native-get-random-values and add this line `import 'react-native-get-random-values';` to your `index.js`
 
+#### Expo dependency
 - Expo 39 is now the lowest supported version from 2.x.x
 
 ### Typescript
