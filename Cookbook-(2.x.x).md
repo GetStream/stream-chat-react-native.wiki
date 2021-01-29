@@ -39,6 +39,8 @@
 
     - [Growing input box with content](#growing-input-box-with-content)
 
+    - [Disable autocomplete feature (mentions and command) on input](#disable-autocomplete-feature-mentions-and-command-on-input)
+
 - [Checklist for Push notifications](#checklist-for-push-notifications)
 
 # How to customize message component
@@ -1316,6 +1318,10 @@ class ChannelScreen extends React.Component {
   }
 }
 ```
+
+## Disable autocomplete feature (mentions and command) on input
+
+Please check this answer on thread - https://github.com/GetStream/stream-chat-react-native/issues/500#issuecomment-769748092
 
 ## Checklist for Push notifications
 
