@@ -70,9 +70,9 @@ The highest level of these components is the `OverlayProvider`. The `OverlayProv
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/MessageOverlay.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ImageViewer.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerWithInset.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/MessageOverlay.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/ImageViewer.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/AttachmentPickerWithInset.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -145,9 +145,9 @@ useEffect(() => {
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerWithInset.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerWithoutInset.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerOpen.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/AttachmentPickerWithInset.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/AttachmentPickerWithoutInset.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/AttachmentPickerOpen.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -163,9 +163,9 @@ The `OverlayProvider` contains five providers to which you can add customization
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedMessageOverlay.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedImageViewer.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedAttachmentPickerOpen.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/ModifiedMessageOverlay.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/ModifiedImageViewer.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/ModifiedAttachmentPickerOpen.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -217,9 +217,9 @@ const { thread } = useContext(AppContext);
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/MissingKeyboardVerticalOffset.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/MissingChannel.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/MissingThread.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/MissingKeyboardVerticalOffset.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/MissingChannel.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/MissingThread.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -237,9 +237,9 @@ The type definition for `Channel` provide a full overview of the customizations 
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/FilePicker.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/MessageContentOrder.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/SupportedReactions.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/FilePicker.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/MessageContentOrder.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/SupportedReactions.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -249,9 +249,9 @@ The type definition for `Channel` provide a full overview of the customizations 
   </tr>
   <tr></tr>
   <tr>
-    <td align='center'><img src='./screenshots/cookbook/NoFilePicker.png'/></td>
-    <td align='center'><img src='./screenshots/cookbook/MessageContentOrderChanged.png'/></td>
-    <td align='center'><img src='./screenshots/cookbook/SupportedReactionsChanged.png'/></td>
+    <td align='center'><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/NoFilePicker.png'/></td>
+    <td align='center'><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/MessageContentOrderChanged.png'/></td>
+    <td align='center'><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/SupportedReactionsChanged.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -386,9 +386,9 @@ const theme: DeepPartial<Theme> = {
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/DisplayNameTheme.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/UnmodifiedDisplayNameTheme.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedDisplayNameTheme.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/DisplayNameTheme.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/UnmodifiedDisplayNameTheme.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/cookbook/ModifiedDisplayNameTheme.png'/></td>
   </tr>
   <tr></tr>
   <tr>
