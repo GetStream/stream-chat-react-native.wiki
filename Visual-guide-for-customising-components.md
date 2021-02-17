@@ -31,7 +31,7 @@ import { ChannelList, useChannelsContext } from 'stream-chat-react-native';
 }}>
 ```
 
-Please check the list of all available contexts here: https://getstream.github.io/stream-chat-react-native/#section-contexts
+Please check the list of all available contexts here: https://getstream.github.io/stream-chat-react-native/v3/#section-contexts
 
 ## Channel list components
 
