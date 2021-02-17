@@ -52,7 +52,9 @@ import { name as appName } from './app.json';
 AppRegistry.registerComponent(appName, () => App);
 ```
 
-`react-native-reanimated@2.0.0-rc.0` requires additional installation steps that should be followed to ensure it runs and builds properly. These steps can be found in the [`React Native Reanimated V2 documentation`](https://docs.swmansion.com/react-native-reanimated/docs/installation).
+Following package require some additional installation steps:
+- `react-native-reanimated@2.0.0-rc.0` requires additional installation steps that should be followed to ensure it runs and builds properly. These steps can be found in the [`React Native Reanimated V2 documentation`](https://docs.swmansion.com/react-native-reanimated/docs/installation).
+- `react-native-image-crop-picker` - Please check the necessary steps [here](https://github.com/ivpusic/react-native-image-crop-picker#step-3)
 
 **Note for Android**:
 
