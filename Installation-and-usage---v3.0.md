@@ -340,7 +340,7 @@ This SDK provides quite rich UI components in terms of design and functionality.
 
 ### theme
 
-The majority of components used in `stream-chat-react-native` can have custom styles applied to them via the theming system. You can add a theme object on `Chat` component as shown in following code snippet: To accurately create a theme we suggest utilizing our exported types to create your own theme. You can find the default theme object in [theme.ts](https://github.com/GetStream/stream-chat-react-native/blob/v2-designs/src/contexts/themeContext/utils/theme.ts) (check for the line `export type Theme`). We perform a deep merge on the styles so only styles designated in the custom theme overwrite the default styles. 
+The majority of components used in `stream-chat-react-native` can have custom styles applied to them via the theming system. You can add a theme object on `Chat` component as shown in following code snippet: To accurately create a theme we suggest utilizing our exported types to create your own theme. You can find the default theme object in [theme.ts](https://github.com/GetStream/stream-chat-react-native/blob/master/src/contexts/themeContext/utils/theme.ts) (check for the line `export type Theme`). We perform a deep merge on the styles so only styles designated in the custom theme overwrite the default styles. 
 
 Where possible we have also used `displayName` to expose the the path to the style for components. 
 e.g., lets say if you want to customize styles on file attachment
@@ -402,4 +402,4 @@ const theme: DeepPartial<Theme> = {
 
 ### Custom components
 
-Please check the [visual guide](https://github.com/GetStream/stream-chat-react-native/blob/vishal/v2-designs-docs/VisualGuide.md) which makes it easy to know which components can be customized.
+Please check the [visual guide](https://github.com/GetStream/stream-chat-react-native/wiki/Visual-guide-for-customising-components) which makes it easy to know which components can be customized.
