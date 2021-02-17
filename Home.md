@@ -1,6 +1,6 @@
 Welcome to the stream-chat-react-native wiki!
 
-## v3.0-beta (unpublished)
+## v3.0.0-beta.x
   - [Tutorial](https://github.com/GetStream/stream-chat-react-native/wiki/Tutorial-v3.0)
   - [Usage](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0)
     - [Installation](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0#installation)
