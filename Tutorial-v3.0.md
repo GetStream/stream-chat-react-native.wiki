@@ -771,102 +771,20 @@ export default function App() {
 
 Please checkout react-native [cookbook](<https://github.com/GetStream/stream-chat-react-native/wiki/Cookbook-(2.x.x)#how-to-customize-message-component>) for many more examples of message customizations.
 
-## Custom styles
+## Customization
 
 Sometimes all you want to do is just make a few styling adjustments without rewriting entire components. React Native does not have anything like CSS or SCSS available but you are not completely out of luck :)
 
-React Native SDK library uses styled-components and themes to simplify making style changes. Standard it uses the default theme that comes with the components but you can override specific parts of it.
+This SDK provides quite rich UI components in terms of design and functionality. But sometimes you may want to replace the default components with something that better fits your application requirements. For this purpose, we have made it quite easy to either replace the existing components with custom components or add your own styling on existing components
 
-Let’s look at two common use cases: overriding some theme-like styling and make a style change to a component deeply nested in the hierarchy.
+ - [theme](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0#theme)
+ - [customise components](https://github.com/GetStream/stream-chat-react-native/wiki/Visual-guide-for-customising-components)
 
-### Green theme
 
-If you want to make a global style update like updating colors of your avatars, links etc, you can update the theme’s colors. You can do this really easily like this:
+## Final Thoughts
 
-```jsx
-const theme = {
-  colors: {
-    primary: 'green',
-  },
-};
-<Chat style={theme}>// the rest of your app</Chat>;
-```
-
-This small theme change updates all the places where the primary color is used. Under the hood it uses the ThemeProvider component provided by styled-components and a buildTheme function that’s included with the library. This function merges your overrides with the default theme, you only need to provide the style changes/additions that you want to make.
-
-### Avatar icon Shape
-
-What if we want to also change the shape of avatars. By default avatars use a circular mask, let’s change that into a square with rounded corners:
-
-```jsx
-const theme = {
-  'avatar.image': 'border-radius: 6px',
-  colors: {
-    primary: 'green',
-  },
-};
-<Chat style={theme}>// the rest of your app</Chat>;
-```
-
-If we go back to the code from step one and add our simple additions to the theme, our code would look like this:
-
-```jsx
-import React from 'react';
-import { View, SafeAreaView } from 'react-native';
-import { StreamChat } from 'stream-chat';
-import { Chat, Channel, MessageList, MessageInput } from 'stream-chat-expo';
-
-const chatClient = StreamChat.getInstance('YOUR_API_KEY');
-const userToken = 'USER_TOKEN';
-
-const theme = {
-  'avatar.image': 'border-radius: 6px',
-  colors: {
-    primary: 'green',
-  },
-};
-
-const user = {
-  id: 'USER_ID',
-  name: 'USER_NAME',
-  image: 'https://getstream.io/random_png/?id=USER_ID&amp;name=USER_NAME',
-};
-
-chatClient.connectUser(user, userToken);
-const channel = chatClient.channel('messaging', 'USER_ID');
-
-const ChannelScreen = React.memo(({ navigation }) => {
-  return (
-    <SafeAreaView>
-      <Chat client={chatClient} style={theme}>
-        {/* Setting keyboardVerticalOffset as 0, since we don't have any header yet */}
-        <Channel channel={channel} keyboardVerticalOffset={0}>
-          <View style={{ flex: 1 }}>
-            <MessageList />
-            <MessageInput />
-          </View>
-        </Channel>
-      </Chat>
-    </SafeAreaView>
-  );
-});
-
-export default function App() {
-  return <ChannelScreen />;
-}
-```
-
-### Customizing a single component
-
-Let's say you want to change just the style of the avatar inside the message component and not everywhere else. You can do that the same way we're setting the theme on `<Chat />`. If you want to change just the avatar inside the message component all you need to do is:
-
-```jsx
-<Message
-  message={data.message}
-  readBy={readBy}
-  groupStyles={['bottom']}
-  editing={false}
-  style={{ 'avatar.fallback': 'background-color: red;' }}
-  {...data.channelContext}
-/>
-```
+In this Chat App tutorial we built a fully functioning React Native Chat app with our Chat SDK component library. We also
+showed how easy it is to customize the behavior and the style of the {platform} chat app components with minimal code changes.
+Both the Chat SDK for react native and the Chat API have plenty more features available to support more advanced use-cases
+such as push notifications, content moderation, rich messages and more. For web, check out our React Chat tutorial and for iOS
+check out iOS Swift Chat. If you want some inspiration for your app, download our free chat interface UI kit.
