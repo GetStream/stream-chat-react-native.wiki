@@ -25,7 +25,7 @@ Open App.js in your text editor of choice and make the following changes:
 
 ```jsx
 import React, {useEffect, useState} from 'react';
-import {View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import {StreamChat} from 'stream-chat';
 import {
   Channel,
@@ -61,7 +61,7 @@ const ChannelScreen = () => {
         <Chat client={chatClient}>
           {/* Setting keyboardVerticalOffset as 0, since we don't have any header yet */}
           <Channel channel={channel} keyboardVerticalOffset={0}>
-            <View style={{flex: 1}}>
+            <View style={StyleSheet.absoluteFill}>
               <MessageList />
               <MessageInput />
             </View>
@@ -78,6 +78,7 @@ export default function App() {
   useEffect(() => {
     const initChat = async () => {
       await connectUserPromise;
+      await channel.watch();
       setReady(true);
     };
 
@@ -157,8 +158,9 @@ In order to keep things easy to follow we are going to have all code App.js
 
 ```jsx
 /* eslint-disable react/display-name */
+/* eslint-disable react/display-name */
 import React, {useContext, useEffect, useMemo, useState} from 'react';
-import {LogBox, SafeAreaView, View} from 'react-native';
+import {LogBox, SafeAreaView, StyleSheet, View} from 'react-native';
 import {NavigationContainer} from '@react-navigation/native';
 import {createStackNavigator, useHeaderHeight} from '@react-navigation/stack';
 import {
@@ -200,7 +202,7 @@ const ChannelListScreen = ({navigation}) => {
 
   return (
     <Chat client={chatClient}>
-      <View style={{height: '100%'}}>
+      <View style={StyleSheet.absoluteFill}>
         <ChannelList
           filters={memoizedFilters}
           onSelect={(channel) => {
@@ -215,7 +217,7 @@ const ChannelListScreen = ({navigation}) => {
 };
 
 const ChannelScreen = ({navigation}) => {
-  const {channel, setThread, thread} = useContext(AppContext);
+  const {channel} = useContext(AppContext);
   const headerHeight = useHeaderHeight();
   const {setTopInset} = useAttachmentPickerContext();
 
@@ -227,17 +229,9 @@ const ChannelScreen = ({navigation}) => {
   return (
     <SafeAreaView>
       <Chat client={chatClient}>
-        <Channel
-          channel={channel}
-          keyboardVerticalOffset={headerHeight}
-          thread={thread}>
-          <View style={{flex: 1}}>
-            <MessageList
-              onThreadSelect={(thread) => {
-                setThread(thread);
-                navigation.navigate('Thread');
-              }}
-            />
+        <Channel channel={channel} keyboardVerticalOffset={headerHeight}>
+          <View style={StyleSheet.absoluteFill}>
+            <MessageList />
             <MessageInput />
           </View>
         </Channel>
@@ -255,7 +249,6 @@ const App = () => {
 
   const [channel, setChannel] = useState();
   const [clientReady, setClientReady] = useState(false);
-  const [thread, setThread] = useState();
 
   useEffect(() => {
     const setupClient = async () => {
@@ -269,7 +262,7 @@ const App = () => {
 
   return (
     <NavigationContainer>
-      <AppContext.Provider value={{channel, setChannel, setThread, thread}}>
+      <AppContext.Provider value={{channel, setChannel}}>
         <OverlayProvider bottomInset={bottom}>
           {clientReady && (
             <Stack.Navigator
@@ -322,6 +315,7 @@ The React Native Chat SDK library allows you to swap components easily without a
 
 ```jsx
 /* eslint-disable react/display-name */
+/* eslint-disable react/display-name */
 import React, {useContext, useEffect, useMemo, useState} from 'react';
 import {
   LogBox,
@@ -346,6 +340,7 @@ import {
   MessageInput,
   MessageList,
   OverlayProvider,
+  useChannelsContext,
   useAttachmentPickerContext,
 } from 'stream-chat-react-native';
 
@@ -380,12 +375,11 @@ const filters = {
 const sort = {last_message_at: -1};
 
 const CustomChannelPreview = ({channel, setActiveChannel}) => {
+  const {onSelect} = useChannelsContext();
   return (
     <TouchableOpacity
       style={styles.previewContainer}
-      onPress={() => {
-        setActiveChannel(channel);
-      }}>
+      onPress={() => onSelect(channel)}>
       <ChannelAvatar channel={channel} />
       <Text style={styles.previewTitle}>{channel.data.name}</Text>
     </TouchableOpacity>
@@ -415,7 +409,7 @@ const ChannelListScreen = ({navigation}) => {
 };
 
 const ChannelScreen = ({navigation}) => {
-  const {channel, setThread, thread} = useContext(AppContext);
+  const {channel} = useContext(AppContext);
   const headerHeight = useHeaderHeight();
   const {setTopInset} = useAttachmentPickerContext();
 
@@ -427,17 +421,9 @@ const ChannelScreen = ({navigation}) => {
   return (
     <SafeAreaView>
       <Chat client={chatClient}>
-        <Channel
-          channel={channel}
-          keyboardVerticalOffset={headerHeight}
-          thread={thread}>
+        <Channel channel={channel} keyboardVerticalOffset={headerHeight}>
           <View style={StyleSheet.absoluteFill}>
-            <MessageList
-              onThreadSelect={(thread) => {
-                setThread(thread);
-                navigation.navigate('Thread');
-              }}
-            />
+            <MessageList />
             <MessageInput />
           </View>
         </Channel>
@@ -524,80 +510,89 @@ We pass the `onThreadSelect` prop to `MessageList` and use that to navigate to `
 Now we can open threads and create new ones as well, if you long press a message you can tap on Reply and it will open the same `ThreadScreen`.
 
 ```jsx
-import React, { useContext, useEffect, useState } from 'react';
-import { LogBox, SafeAreaView, Text, TouchableOpacity, View } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator, useHeaderHeight } from '@react-navigation/stack';
-import { enableScreens } from 'react-native-screens';
-import { StreamChat } from 'stream-chat';
-import { Channel, ChannelList, ChannelPreviewMessenger, Chat, MessageInput, MessageList, Streami18n, Thread } from 'stream-chat-expo';
+/* eslint-disable react/display-name */
+import React, {useContext, useEffect, useMemo, useState} from 'react';
+import {LogBox, SafeAreaView, StyleSheet, View} from 'react-native';
+import {NavigationContainer} from '@react-navigation/native';
+import {createStackNavigator, useHeaderHeight} from '@react-navigation/stack';
+import {
+  SafeAreaProvider,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
+import {StreamChat} from 'stream-chat';
+import {
+  Channel,
+  ChannelList,
+  Chat,
+  MessageInput,
+  MessageList,
+  OverlayProvider,
+  Thread,
+  useAttachmentPickerContext,
+} from 'stream-chat-react-native';
 
 LogBox.ignoreAllLogs(true);
-enableScreens();
 
-const chatClient = StreamChat.getInstance('YOUR_API_KEY');
-const userToken = 'USER_TOKEN';
 
+const chatClient = StreamChat.getInstance('q95x9hkbyd6p');
+const userToken =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoicm9uIn0.eRVjxLvd4aqCEHY_JRa97g6k7WpHEhxL7Z4K4yTot1c';
 const user = {
-  id: 'USER_ID',
-  name: 'USER_NAME',
-  image: 'https://getstream.io/random_png/?id=USER_ID&amp;name=USER_NAME',
+  id: 'ron',
 };
 
 const filters = {
-  members: { $in: [user.id] },
+  example: 'example-apps',
+  members: {$in: ['ron']},
   type: 'messaging',
 };
+const sort = {last_message_at: -1};
 
-const sort = { last_message_at: -1 };
-const options = {
-  state: true,
-  watch: true,
+const ChannelListScreen = ({navigation}) => {
+  const {setChannel} = useContext(AppContext);
+
+  const memoizedFilters = useMemo(() => filters, []);
+
+  return (
+    <Chat client={chatClient}>
+      <View style={StyleSheet.absoluteFill}>
+        <ChannelList
+          filters={memoizedFilters}
+          onSelect={(channel) => {
+            setChannel(channel);
+            navigation.navigate('Channel');
+          }}
+          sort={sort}
+        />
+      </View>
+    </Chat>
+  );
 };
 
-/**
- * Start playing with streami18n instance here:
- * Please refer to description of this PR for details: https://github.com/GetStream/stream-chat-react-native/pull/150
- */
-const streami18n = new Streami18n({
-  language: 'en',
-});
-
-const ChannelListScreen = React.memo(({ navigation }) => {
-  const { setChannel } = useContext(AppContext);
-  return (
-    <SafeAreaView>
-      <Chat client={chatClient} i18nInstance={streami18n}>
-        <View style={{ height: '100%', padding: 10 }}>
-          <ChannelList
-            filters={filters}
-            onSelect={(channel) => {
-              setChannel(channel);
-              navigation.navigate('Channel');
-            }}
-            options={options}
-            Preview={ChannelPreviewMessenger}
-            sort={sort}
-          />
-        </View>
-      </Chat>
-    </SafeAreaView>
-  );
-});
-
-const ChannelScreen = React.memo(({ navigation }) => {
-  const { channel, setThread } = useContext(AppContext);
+const ChannelScreen = ({navigation}) => {
+  const {channel, setThread, thread} = useContext(AppContext);
   const headerHeight = useHeaderHeight();
+  const {setTopInset} = useAttachmentPickerContext();
+
+  useEffect(() => {
+    setTopInset(headerHeight);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [headerHeight]);
 
   return (
     <SafeAreaView>
-      <Chat client={chatClient} i18nInstance={streami18n}>
-        <Channel channel={channel} keyboardVerticalOffset={headerHeight}>
-          <View style={{ flex: 1 }}>
+      <Chat client={chatClient}>
+        <Channel
+          channel={channel}
+          keyboardVerticalOffset={headerHeight}
+          thread={thread}>
+          <View style={StyleSheet.absoluteFill}>
             <MessageList
               onThreadSelect={(thread) => {
                 setThread(thread);
-                navigation.navigate('Thread', { channelId: channel.id });
+                navigation.navigate('Thread', {
+                  channelId: channel.id,
+                });
               }}
             />
             <MessageInput />
@@ -606,36 +601,37 @@ const ChannelScreen = React.memo(({ navigation }) => {
       </Chat>
     </SafeAreaView>
   );
-});
+};
 
-const ThreadScreen = React.memo(({ route }) => {
-  const { thread } = useContext(AppContext);
-  const [channel] = useState(chatClient.channel('messaging', route.params.channelId));
+const ThreadScreen = ({route}) => {
+  const {thread} = useContext(AppContext);
+  const [channel] = useState(
+    chatClient.channel('messaging', route.params.channelId),
+  );
   const headerHeight = useHeaderHeight();
 
   return (
     <SafeAreaView>
-      <Chat client={chatClient} i18nInstance={streami18n}>
-        <Channel channel={channel} keyboardVerticalOffset={headerHeight} thread={thread}>
-          <View
-            style={{
-              flex: 1,
-              justifyContent: 'flex-start',
-            }}
-          >
+      <Chat client={chatClient}>
+        <Channel
+          channel={channel}
+          keyboardVerticalOffset={headerHeight}
+          thread={thread}>
+          <View style={StyleSheet.absoluteFill}>
             <Thread thread={thread} />
           </View>
         </Channel>
       </Chat>
     </SafeAreaView>
   );
-});
+};
 
 const Stack = createStackNavigator();
-
 const AppContext = React.createContext();
 
-export default () => {
+const App = () => {
+  const {bottom} = useSafeAreaInsets();
+
   const [channel, setChannel] = useState();
   const [clientReady, setClientReady] = useState(false);
   const [thread, setThread] = useState();
@@ -652,66 +648,45 @@ export default () => {
 
   return (
     <NavigationContainer>
-      <AppContext.Provider value={{ channel, setChannel, setThread, thread }}>
-        {clientReady && (
-          <Stack.Navigator
-            initialRouteName='ChannelList'
-            screenOptions={{
-              cardStyle: { backgroundColor: 'white' },
-              headerTitleStyle: { alignSelf: 'center', fontWeight: 'bold' },
-            }}
-          >
-            <Stack.Screen
-              component={ChannelScreen}
-              name='Channel'
-              options={() => ({
-                headerBackTitle: 'Back',
-                headerRight: () => <></>,
-                headerTitle: channel.data.name,
-              })}
-            />
-            <Stack.Screen component={ChannelListScreen} name='ChannelList' options={{ headerTitle: 'Channel List' }} />
-            <Stack.Screen
-              component={ThreadScreen}
-              name='Thread'
-              options={({ navigation }) => ({
-                headerLeft: () => <></>,
-                headerRight: () => (
-                  <TouchableOpacity
-                    onPress={() => {
-                      navigation.goBack();
-                    }}
-                    style={{
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      marginRight: 20,
-                    }}
-                  >
-                    <View
-                      style={{
-                        alignItems: 'center',
-                        backgroundColor: 'white',
-                        borderColor: 'rgba(0, 0, 0, 0.1)',
-                        borderRadius: 3,
-                        borderStyle: 'solid',
-                        borderWidth: 1,
-                        height: 30,
-                        justifyContent: 'center',
-                        width: 30,
-                      }}
-                    >
-                      <Text>X</Text>
-                    </View>
-                  </TouchableOpacity>
-                ),
-              })}
-            />
-          </Stack.Navigator>
-        )}
+      <AppContext.Provider value={{channel, setChannel, setThread, thread}}>
+        <OverlayProvider bottomInset={bottom}>
+          {clientReady && (
+            <Stack.Navigator
+              initialRouteName="ChannelList"
+              screenOptions={{
+                headerTitleStyle: {alignSelf: 'center', fontWeight: 'bold'},
+              }}>
+              <Stack.Screen
+                component={ChannelScreen}
+                name="Channel"
+                options={() => ({
+                  headerBackTitle: 'Back',
+                  headerRight: () => <></>,
+                  headerTitle: channel?.data?.name,
+                })}
+              />
+              <Stack.Screen
+                component={ChannelListScreen}
+                name="ChannelList"
+                options={{headerTitle: 'Channel List'}}
+              />
+              <Stack.Screen component={ThreadScreen} name="Thread" />
+            </Stack.Navigator>
+          )}
+        </OverlayProvider>
       </AppContext.Provider>
     </NavigationContainer>
   );
 };
+
+export default () => {
+  return (
+    <SafeAreaProvider>
+      <App />
+    </SafeAreaProvider>
+  );
+};
+
 ```
 
 ## Custom message
@@ -723,49 +698,88 @@ Replace the built-in message component with your own is done by passing it as a 
 Let’s make a very simple custom message component that uses a more compact layout for messages.
 
 ```jsx
-import React from 'react';
-import { View, SafeAreaView, Text } from 'react-native';
-import { StreamChat } from 'stream-chat';
-import { Chat, Channel, MessageList, MessageInput, MessageTextContainer } from 'stream-chat-expo';
+import React, {useEffect, useState} from 'react';
+import {StyleSheet, Text, View} from 'react-native';
+import {StreamChat} from 'stream-chat';
+import {
+  Channel,
+  Chat,
+  MessageInput,
+  MessageList,
+  OverlayProvider as ChatOverlayProvider,
+  useMessageContext,
+} from 'stream-chat-react-native';
+import {
+  SafeAreaProvider,
+  SafeAreaView,
+  useSafeAreaInsets,
+} from 'react-native-safe-area-context';
 
-const chatClient = StreamChat.getInstance('YOUR_API_KEY');
-const userToken = 'USER_TOKEN';
+const userToken =
+  'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoicm9uIn0.eRVjxLvd4aqCEHY_JRa97g6k7WpHEhxL7Z4K4yTot1c';
 
 const user = {
-  id: 'USER_ID',
-  name: 'USER_NAME',
-  image: 'https://getstream.io/random_png/?id=USER_ID&amp;name=USER_NAME',
+  id: 'ron',
 };
 
-chatClient.connectUser(user, userToken);
-const channel = chatClient.channel('messaging', 'USER_ID');
+const chatClient = StreamChat.getInstance('q95x9hkbyd6p');
+const connectUserPromise = chatClient.connectUser(user, userToken);
 
-const CustomMessage = ({ message }) => {
+const channel = chatClient.channel('messaging', 'channel_id');
+
+const CustomMessage = (props) => {
+  const {message} = useMessageContext();
   return (
-    <View>
-      <Text style={{ alignSelf: 'flex-end' }}>{message.user.name}:</Text>
-      <MessageTextContainer message={message} />
+    <View style={{borderColor: 'black', borderWidth: 1}}>
+      <Text>{message.text}</Text>
     </View>
   );
 };
-const ChannelScreen = React.memo(({ navigation }) => {
+
+const ChannelScreen = () => {
+  const {bottom} = useSafeAreaInsets();
+
   return (
-    <SafeAreaView>
-      <Chat client={chatClient}>
-        {/* Setting keyboardVerticalOffset as 0, since we don't have any header yet */}
-        <Channel channel={channel} keyboardVerticalOffset={0}>
-          <View style={{ flex: 1 }}>
-            <MessageList Message={CustomMessage} />
-            <MessageInput />
-          </View>
-        </Channel>
-      </Chat>
-    </SafeAreaView>
+    <ChatOverlayProvider bottomInset={bottom} topInset={0}>
+      <SafeAreaView>
+        <Chat client={chatClient}>
+          {/* Setting keyboardVerticalOffset as 0, since we don't have any header yet */}
+          <Channel
+            channel={channel}
+            keyboardVerticalOffset={0}
+            MessageSimple={CustomMessage}>
+            <View style={StyleSheet.absoluteFill}>
+              <MessageList />
+              <MessageInput />
+            </View>
+          </Channel>
+        </Chat>
+      </SafeAreaView>
+    </ChatOverlayProvider>
   );
-});
+};
 
 export default function App() {
-  return <ChannelScreen />;
+  const [ready, setReady] = useState();
+
+  useEffect(() => {
+    const initChat = async () => {
+      await connectUserPromise;
+      setReady(true);
+    };
+
+    initChat();
+  }, []);
+
+  if (!ready) {
+    return null;
+  }
+
+  return (
+    <SafeAreaProvider>
+      <ChannelScreen channel={channel} />
+    </SafeAreaProvider>
+  );
 }
 ```
 
