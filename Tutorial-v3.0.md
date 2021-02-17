@@ -21,7 +21,7 @@ Stream Chat comes with fully functional UI components and makes it very simple t
 
 Open App.js in your text editor of choice and make the following changes:
 
-<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/step1.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/step1.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 ```jsx
 import React, {useEffect, useState} from 'react';
@@ -116,7 +116,7 @@ The built-in `MessageList` and `MessageInput` components provide several rich in
 Try copy/paste https://goo.gl/Hok8hp in a message.
 
 <div>
-  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/url-preview.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
+  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/url-preview.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
 </div>
 
 ### User mentions
@@ -124,7 +124,7 @@ Try copy/paste https://goo.gl/Hok8hp in a message.
 Built-in user mention and autocomplete in all your chat channels
 
 <div>
-  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/mentions.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
+  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/mentions.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
 </div>
 
 ### Chat commands
@@ -132,7 +132,7 @@ Built-in user mention and autocomplete in all your chat channels
 Built-in chat commands like /giphy and custom commands allow you to create rich user experiences.
 
 <div>
-  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/commands.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
+  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/commands.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
 </div>
 
 ### Image uploads
@@ -140,12 +140,12 @@ Built-in chat commands like /giphy and custom commands allow you to create rich 
 Upload images directly from your Camera Roll.
 
 <div>
-  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/image-uploads.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
+  <img src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/image-uploads.png" alt="IMAGE ALT TEXT HERE" width="280" border="1"/>
 </div>
 
 ## Multiple conversations
 
-<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/step2.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/step2.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 Most chat applications handle more than just one single conversation. Apps like Facebook Messenger, Whatsapp and Telegram allows you to have multiple one to one and group conversations.
 
@@ -509,7 +509,7 @@ export default () => {
 
 ## Message Threads
 
-<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/screenshots/tutorial/step4.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
+<img align="right" src="https://github.com/GetStream/stream-chat-react-native/blob/master/screenshots/tutorial/step4.png" alt="IMAGE ALT TEXT HERE" width="280" border="1" style="float: right;" />
 
 Stream Chat supports message threads out of the box. Threads allows users to create sub-conversations inside the same channel.
 
