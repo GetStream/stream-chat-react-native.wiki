@@ -9,6 +9,7 @@ To make it easier for you to follow tutorial, we have setup a repository with al
 ```sh
 git clone https://github.com/GetStream/react-native-chat-tutorial.git
 cd react-native-chat-tutorial
+yarn
 npx pod-install
 ```
 
