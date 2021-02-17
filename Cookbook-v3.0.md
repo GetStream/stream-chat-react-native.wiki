@@ -24,7 +24,7 @@
 
 Channel component accepts following props, for which you can provide your own components:
 
-- [Message](./src/components/Message/Message.tsx) - This is a higher order component, that wraps the UI component (MessageSimple) for message bubble. This component provides underlying UI component with all the handlers necessary. Mostly you shouldn't need to use customize this component, unless you want to write your own handlers for message actions, gesture etc. Using the [Message Component](./src/components/Message/Message.tsx) as an example can be helpful to understand what props and hooks provide different information to the component. It is also suggested you optimize the component for rendering using memoization as is the standard suggested practice for `FlatList` items.
+- [Message](https://github.com/GetStream/stream-chat-react-native/blob/master/src/components/Message/Message.tsx) - This is a higher order component, that wraps the UI component (MessageSimple) for message bubble. This component provides underlying UI component with all the handlers necessary. Mostly you shouldn't need to use customize this component, unless you want to write your own handlers for message actions, gesture etc. Using the [Message Component](https://github.com/GetStream/stream-chat-react-native/blob/master/src/components/Message/Message.tsx) as an example can be helpful to understand what props and hooks provide different information to the component. It is also suggested you optimize the component for rendering using memoization as is the standard suggested practice for `FlatList` items.
 
 ```tsx
 <OverlayProvider
@@ -46,7 +46,7 @@ Channel component accepts following props, for which you can provide your own co
 </OverlayProvider>
 ```
 
-- [MessageSimple](./src/components/Message/MessageSimple.tsx) - This is the actual UI component for message bubble. You can still get access to all the handlers defined in [Message](./src/components/Message/Message.tsx) HOC via `useMessageContext`
+- [MessageSimple](https://github.com/GetStream/stream-chat-react-native/blob/master/src/components/Message/MessageSimple.tsx) - This is the actual UI component for message bubble. You can still get access to all the handlers defined in [Message](https://github.com/GetStream/stream-chat-react-native/blob/master/src/components/Message/Message.tsx) HOC via `useMessageContext`
 
 ```tsx
 const CustomMessageUIComponent = () => {
