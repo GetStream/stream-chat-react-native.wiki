@@ -1,5 +1,3 @@
-# Cookbook
-
 ## Content
   - [How to customize message component](#How-to-customize-message-component)
   - [Message bubble with custom text styles & fonts](#Message-bubble-with-custom-text-styles-&-fonts)
