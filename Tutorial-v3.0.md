@@ -773,8 +773,6 @@ Please checkout react-native [cookbook](<https://github.com/GetStream/stream-cha
 
 ## Customization
 
-Sometimes all you want to do is just make a few styling adjustments without rewriting entire components. React Native does not have anything like CSS or SCSS available but you are not completely out of luck :)
-
 This SDK provides quite rich UI components in terms of design and functionality. But sometimes you may want to replace the default components with something that better fits your application requirements. For this purpose, we have made it quite easy to either replace the existing components with custom components or add your own styling on existing components
 
  - [theme](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0#theme)
