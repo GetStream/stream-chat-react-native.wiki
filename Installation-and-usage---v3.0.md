@@ -1,0 +1,405 @@
+## Appendix
+
+- [Installation](#installation)
+  - [Installing dependencies for Expo](#installing-dependencies-for-expo)
+- [Components](#components)
+  - [`OverlayProvider`](#OverlayProvider)
+  - [`Chat`](#Chat)
+  - [`Channel`](#Channel)
+  - [`MessageList`](#MessageList)
+  - [`MessageInput`](#MessageInput)
+- [Customization](#customization)
+  - [Theme](#theme)
+  - [Custom components](#custom-components)
+- [Putting it all together](#Putting-it-all-together)
+
+## Installation
+
+Install the required packages in your React Native project:
+
+`yarn add stream-chat-react-native`
+
+Stream Chat has a number of peer dependencies that are required to take advantage of all of the out of the box features. It is suggested you follow the install instructions for each package to ensure it is properly setup. Most if not all of the required packages now support auto-linking so setup should be minimal.
+
+- [`@react-native-community/blur`](https://github.com/Kureev/react-native-blur)
+- [`@react-native-community/cameraroll`](https://github.com/react-native-cameraroll/react-native-cameraroll)
+- [`@react-native-community/netinfo`](https://github.com/react-native-netinfo/react-native-netinfo)
+- [`@stream-io/flat-list-mvcp`](https://github.com/GetStream/flat-list-mvcp)
+- [`react-native-document-picker`](https://github.com/rnmods/react-native-document-picker)
+- [`react-native-fs`](https://github.com/itinance/react-native-fs)
+- [`react-native-gesture-handler`](https://github.com/software-mansion/react-native-gesture-handler)
+- [`react-native-haptic-feedback`](https://github.com/junina-de/react-native-haptic-feedback)
+- [`react-native-image-crop-picker`](https://github.com/ivpusic/react-native-image-crop-picker)
+- [`react-native-image-resizer`](https://github.com/bamlab/react-native-image-resizer)
+- [`react-native-reanimated`](https://github.com/software-mansion/react-native-reanimated)
+- [`react-native-safe-area-context`](https://github.com/th3rdwave/react-native-safe-area-context)
+- [`react-native-share`](https://github.com/react-native-share/react-native-share)
+- [`react-native-svg`](https://github.com/react-native-svg/react-native-svg)
+
+`yarn add @react-native-community/blur @react-native-community/cameraroll @react-native-community/netinfo @stream-io/flat-list-mvcp react-native-document-picker react-native-fs react-native-gesture-handler react-native-haptic-feedback react-native-haptic-feedback react-native-image-crop-picker react-native-image-resizer react-native-reanimated@2.0.0-rc.0 react-native-safe-area-context react-native-share react-native-svg`
+
+For iOS on a Mac install the pods `npx pod-install ios`.
+
+`react-native-gesture-handler` requires the package to be imported at the **top of the entry file** before anything else, this is usually your `App.js` or `index.js` file.
+
+```tsx
+import 'react-native-gesture-handler';
+import { AppRegistry } from 'react-native';
+
+import App from './App';
+import { name as appName } from './app.json';
+
+AppRegistry.registerComponent(appName, () => App);
+```
+
+`react-native-reanimated@2.0.0-rc.0` requires additional installation steps that should be followed to ensure it runs and builds properly. These steps can be found in the [`React Native Reanimated V2 documentation`](https://docs.swmansion.com/react-native-reanimated/docs/installation).
+
+### Installing dependencies for Expo
+
+Stream Chat React Native is set up for parity on Expo, expo requires a different set of dependencies, in your project directory run:
+
+`expo install @react-native-community/netinfo expo-blur expo-document-picker expo-file-system expo-haptics expo-image-manipulator expo-image-picker expo-media-library expo-permissions expo-sharing react-native-gesture-handler react-native-reanimated react-native-safe-area-context react-native-svg`
+
+## Components
+
+Stream Chat components make extensive use of React Context to maintain state and provide an optimal user experience. To access these contexts your screens, components, or entire app must be wrapped in the Stream Chat Context components.
+
+### OverlayProvider
+
+The highest level of these components is the `OverlayProvider`. The `OverlayProvider` allows users to interact with messages on long press above the underlying views, use the full screen image viewer, and use the `AttachmentPicker` as a keyboard-esk view.
+
+<table>
+  <tr>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/MessageOverlay.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/ImageViewer.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerWithInset.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>Message Interaction</td>
+    <td align='center'>Image Viewer</td>
+    <td align='center'>Attachment Picker</td>
+  </tr>
+</table>
+
+Because these views must exist above all others `OverlayProvider` should wrap your navigation stack as well. Assuming [`React Navigation`](https://reactnavigation.org/) is being used, your highest level navigation stack should be wrapped in the provider:
+
+```tsx
+<NavigationContainer>
+  <OverlayProvider>
+    <Stack.Navigator>
+      <Stack.Screen />
+    </Stack.Navigator>
+  </OverlayProvider>
+</NavigationContainer>
+```
+
+`stream-chat-react-native` like [`stream-chat-js`](https://github.com/GetStream/stream-chat-js) is written in TypeScript with full support for custom object types via provided generics. These generics are given to components as designated in the [TypeScript language docs](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html#generic-type-arguments-in-jsx-elements) but can appear unusual if you have not used them before. The previous code snippet with all 7 possible generics given to the `OverlayProvider` would be written as:
+
+```tsx
+<NavigationContainer>
+  <OverlayProvider<
+    AttachmentType,
+    ChannelType,
+    CommandType,
+    EventType,
+    MessageType,
+    ResponseType,
+    UserType
+  >>
+    <Stack.Navigator>
+      <Stack.Screen />
+    </Stack.Navigator>
+  </OverlayProvider>
+</NavigationContainer>
+```
+
+**NOTE:** For simplicity in the code snippets not all generics that may be needed are shown. In many cases in practice the generics can be inferred from the provided props. But this is not true in all cases and you may need to provide the proper generics explicitly to ensure type safety and that the TypeScript compiler does not throw an error.
+
+The `OverlayProvider` can be used with no props provided but there are a plethora of props for customizing the components in the overlay. Three core props that will you will likely want to use are `bottomInset`, `i18nInstance`, and `value`. `value` is a `Partial` of the `OverlayContextValue`. It provides the theme to the components in the overlay and thus if you are using a custom theme you can provide it to the overlay as `value={{ style: theme }}`. The `ThemeProvider` inherits from parent contexts and thus the theme will also be provided to the child components used later, such as `Chat` and `Channel`; therefore, this can be used as the main theming entry point. `i18nInstance` is the instance of Streami18n you have for translations. **`bottomInset`** is important as it is required to determine the height of the `AttachmentPicker` and the underlying shift to the `MessageList` when it is opened. In the example shown, the bottom safe area is and is not taken into account and the resulting UI difference is obvious. This can also be set via the `setBottomInset` function provided by the `useAttachmentPickerContext` hook.
+
+```tsx
+const streami18n = new Streami18n({ language: 'en' });
+const { bottom } = useSafeAreaInsets();
+const theme = useStreamChatTheme();
+
+<OverlayProvider
+  bottomInset={bottom}
+  i18nInstance={streami18n}
+  value={{ style: theme }}
+>
+```
+
+Additionally a `topInset` must be set to ensure that when the picker is completely open it is opened to the desired height. This can be done via props, but can also be set via the `setTopInset` function provided by the `useAttachmentPickerContext` hook. The bottom sheet will not render without this height set, but it can be set to 0 to cover the entire screen, or the safe area top inset if desired. In the example it is being set using the `useHeaderHeight` hook from [React Navigation](https://reactnavigation.org/).
+
+**IMPORTANT:** The current implementation of the scrolling bottom-sheet in which the image picker resides does not re-evaluate heights after the `topInset` is set. So only set this to one value.
+
+```tsx
+const headerHeight = useHeaderHeight();
+const { setTopInset } = useAttachmentPickerContext();
+
+useEffect(() => {
+  setTopInset(headerHeight);
+}, [headerHeight]);
+```
+
+<table>
+  <tr>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerWithInset.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerWithoutInset.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/AttachmentPickerOpen.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>With bottomInset</td>
+    <td align='center'>Without bottomInset</td>
+    <td align='center'>With topInset</td>
+  </tr>
+</table>
+
+The `OverlayProvider` contains five providers to which you can add customizations and retrieve data using the appropriate hooks: `TranslationProvider`, `OverlayContext.Prover`, `MessageOverlayProvider`, `AttachmentPickerProvider`, and `ImageGalleryProvider`
+
+**NOTE:** As mentioned there are many modifications that can be performed to the UI. Custom styling via the theme gives you the ability to shape the look of the application as a whole and/or implement dark mode. But additionally the majority of the UI can be modified or replaced via [`Stream Chat settings`](https://getstream.io/chat/) or props. It is trivial to replace or modify most UI elements.
+
+<table>
+  <tr>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedMessageOverlay.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedImageViewer.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedAttachmentPickerOpen.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>No Reactions or Replies</td>
+    <td align='center'>Custom Header and Footer</td>
+    <td align='center'>Custom Grid Layout</td>
+  </tr>
+</table>
+
+### Chat
+
+`Chat` is the next level down of context component from `OverlyProvider` that is required for `stream-chat-react-native` to function as designed. You can choose to wrap your entire application in `Chat` similar to what is required for the `OverlayProvider` or you can implement `Chat` at the screen level. `Chat` takes two important props, `client` and `i18nInstance`. The `client` should be an instance of StreamChat from [`stream-chat`](https://github.com/GetStream/stream-chat-js) configured for your app, and `i18nInstance` should be an instance of `Streami18n` from `stream-chat-react-native` configured for the desired language. `Chat` can also accept a `style` prop with the theme, this can be used to overwrite styles inherited from `OverlayProvider`. If you are using TypeScript you should add the appropriate generics to your instantiation of `StreamChat`. Follow the documentation for [`stream-chat`](https://github.com/GetStream/stream-chat-js) to ensure proper setup.
+
+```tsx
+import { StreamChat } from 'stream-chat';
+import { Streami18n } from 'stream-chat-react-native';
+
+const streami18n = new Streami18n({ language: 'en' });
+const chatClient = StreamChat.getInstance<
+  AttachmentType,
+  ChannelType,
+  CommandType,
+  EventType,
+  MessageType,
+  ResponseType,
+  UserType
+>('key');
+
+<Chat client={chatClient} i18nInstance={streami18n}>
+```
+
+### Channel
+
+When creating a chat screen it is required that `Channel` wrap the `stream-chat-react-native` components being used. `Channel` provides multiple contexts to the enclosed components and allows for modification of many of the enclosed components via props that are then kept in context.
+
+Three key props to `Channel` are `channel`, `keyboardVerticalOffset`, and `thread`. `channel` is a `StreamChat` channel. It can be created via `const channel = client.channel('type', 'id')` or is available as a callback on the `ChannelList` component via the prop `onSelect`. `keyboardVerticalOffset` is needed for adjusting the keyboard compatible view and should be the spacing above the `Channel` component, e.g. if you have a header it should be the header height. `thread` is a message object in the context of which a thread is occurring, i.e. the parent message of a thread. This can be set to any message, but is easily accessible on the `MessageList` component using the prop `onThreadSelect`. `Channel` also keeps an internal thread state which can be manipulated via `openThread` and `closeThread` using the `ThreadContext` if you would prefer not to use your own state for the thread.
+
+```tsx
+const channel = client.channel('type', 'id');
+const headerHeight = useHeaderHeight();
+const { thread } = useContext(AppContext);
+
+<Channel
+  channel={channel}
+  keyboardVerticalOffset={headerHeight}
+  thread={thread}
+>
+```
+
+<table>
+  <tr>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/MissingKeyboardVerticalOffset.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/MissingChannel.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/MissingThread.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>Missing keyboardVerticalOffset</td>
+    <td align='center'>Missing channel</td>
+    <td align='center'>Missing Thread</td>
+  </tr>
+</table>
+
+`Channel` contains five providers to which you can add customizations and retrieve data using the appropriate hooks. They are `ChannelProvider`, `MessagesProvider`, `ThreadProvider`, `SuggestionsProvider`, and `MessageInputProvider`. These are all contained within a `KeyboardCompatibleView` then ensures the encompassed views respect the keyboard layout.
+
+The type definition for `Channel` provide a full overview of the customizations available. A small sample of what is possible is can be seen in modifying `hasFilePicker`, `messageContentOrder`, and `supportedReactions`.
+
+**NOTE:** When `messageContentOrder` is changed the default styling no longer matches the design as the bottom inner corner does not a have a radius. This can be altered using the `theme`, or more appropriately in this case to both `theme` and `myMessageTheme`. `myMessageTheme` will apply a theme to only the current users messages and thus allow for differing styles on sent and received messages.
+
+<table>
+  <tr>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/FilePicker.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/MessageContentOrder.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/SupportedReactions.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>hasFilePicker={true} (default)</td>
+    <td align='center'>messageContentOrder={['gallery', 'files', 'text', 'attachments']} (default)</td>
+    <td align='center'>supportedReactions={reactionData} (default)</td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'><img src='./screenshots/cookbook/NoFilePicker.png'/></td>
+    <td align='center'><img src='./screenshots/cookbook/MessageContentOrderChanged.png'/></td>
+    <td align='center'><img src='./screenshots/cookbook/SupportedReactionsChanged.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>hasFilePicker={false}</td>
+    <td align='center'>messageContentOrder={['text', 'gallery', 'files', 'attachments']}</td>
+    <td align='center'>supportedReactions={reactionData.slice(0, 3)}</td>
+  </tr>
+</table>
+
+### MessageList
+
+`MessageList` is the next component that is necessary for rendering a chat interface. It does not require any props as it uses the surrounding contexts.
+
+```tsx
+<MessageList<
+  AttachmentType,
+  ChannelType,
+  CommandType,
+  EventType,
+  MessageType,
+  ResponseType,
+  UserType
+  >
+/>
+```
+
+Similar to the other components props are available for modification of the UI. Although most modifications are provided via the `Channel` component some are provided through the `MessageList`, such as `additionalFlatListProps` to pass props directly to the flat list, `onListScroll` to access the scroll handler, and `setFlatListRef` to directly access the [FlatList ref](https://reactnative.dev/docs/flatlist).
+
+If you choose to track thread state locally the thread when selected can be accessed via a callback provided to the prop `onThreadSelect`. In this case proper typing can be added via generics.
+
+```tsx
+<MessageList<
+  AttachmentType,
+  ChannelType,
+  CommandType,
+  EventType,
+  MessageType,
+  ResponseType,
+  UserType
+>
+  onThreadSelect={(thread) => {
+    setThread(thread);
+    navigation.navigate('Thread');
+  }}
+/>
+```
+
+### MessageInput
+
+The final component necessary to create a fully functioning Chat screen is `MessageInput`. Similar to `MessageList` this component can be used without any props as it utilizes the surrounding contexts for functionality. The majority of `MessageInput` customizations are set at the `Channel` level. But one prop that should be local is `threadList` which is a `boolean` indicating whether or not the current `MessageList` is a thread.
+
+```tsx
+<MessageInput />
+```
+
+**Note:** You can also utilize the `Thread` component which is already setup with both a `MessageList` and `MessageInput` component when creating a thread screen. A key prop on `Thread` is `onThreadDismount` as it can be used to set a locally tracked thread state to `null | undefined`.
+
+## Putting it all together
+
+It takes very few components to put together a fully functioning Chat screen in practice:
+
+```tsx
+<OverlayProvider
+  bottomInset={bottom}
+  i18nInstance={streami18n}
+>
+  <Chat client={chatClient} i18nInstance={streami18n}>
+    <Channel
+      channel={channel}
+      keyboardVerticalOffset={headerHeight}
+    >
+      <View style={{ flex: 1 }}>
+        <MessageList />
+        <MessageInput />
+      </View>
+    </Channel>
+  </Chat>
+</OverlayProvider>
+```
+
+Once you have Chat up and running there are tons of customization possibilities and the TypeScript intellisense is a great asset in customizing the UI and functionality to your needs. Check out the [examples](./examples) for implementations of these components in apps you can build locally.
+
+## Customization
+
+This SDK provides quite rich UI components in terms of design and functionality. But sometimes you may want to replace the default components with something that better fits your application requirements. For this purpose, we have made it quite easy to either replace the existing components with custom components or add your own styling on existing components
+
+### theme
+
+The majority of components used in `stream-chat-react-native` can have custom styles applied to them via the theming system. You can add a theme object on `Chat` component as shown in following code snippet: To accurately create a theme we suggest utilizing our exported types to create your own theme. You can find the default theme object in [theme.ts](https://github.com/GetStream/stream-chat-react-native/blob/v2-designs/src/contexts/themeContext/utils/theme.ts) (check for the line `export type Theme`). We perform a deep merge on the styles so only styles designated in the custom theme overwrite the default styles. 
+
+Where possible we have also used `displayName` to expose the the path to the style for components. 
+e.g., lets say if you want to customize styles on file attachment
+
+- Open the [in-app developer menu](https://reactnative.dev/docs/debugging#accessing-the-in-app-developer-menu)
+- Turn on inspector by pressing "Show Inspector" button
+- Select the attachment file on UI. You will the displayName of the component in inspector (as showin in screenshot below)
+
+For displayName `FileAttachment{messageSimple{file}}` we are saying the component name is `FileAttachment` and the style keys are `messageSimple -> file`. There are often multiple keys on a designated display name corresponding to different sub-components styles. In this case `file` has five sub-component keys, that can modify the styling.
+
+```typescript
+file: {
+  container: ViewStyle;
+  details: ViewStyle;
+  fileSize: TextStyle;
+  icon: IconProps;
+  title: TextStyle;
+};
+```
+
+Modifying the theme for this component is done by adding custom styles at the desired keys.
+
+```tsx
+import type { DeepPartial, Theme } from 'stream-chat-react-native';
+
+const theme: DeepPartial<Theme> = {
+  messageSimple: {
+    file: {
+      container: {
+        backgroundColor: 'red',
+      },
+      icon: {
+        height: 16,
+        width: 16,
+      },
+    },
+  },
+};
+
+<Chat style={theme}>
+</Chat>
+```
+
+<table>
+  <tr>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/DisplayNameTheme.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/UnmodifiedDisplayNameTheme.png'/></td>
+    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedDisplayNameTheme.png'/></td>
+  </tr>
+  <tr></tr>
+  <tr>
+    <td align='center'>Display Name in Inspector</td>
+    <td align='center'>Non-Themed Component</td>
+    <td align='center'>Themed Component</td>
+  </tr>
+</table>
+
+**NOTE:** Most of the styles are standard React Native styles, but some styles applying to SVGs, Markdown, or custom components are numbers, strings, or other specified types. The TypeScript documentation of `Theme` should help you in this regard. Message text is an instance of an exception as it is rendered using [`react-native-markdown-package`](https://github.com/andangrd/react-native-markdown-package) and the [`MarkdownStyle`](https://github.com/andangrd/react-native-markdown-package/blob/master/styles.js) is added to the theme at key `messageSimple -> content -> markdown`. Standard React Native styles is a departure from the `2.x` version of `stream-chat-react-native` in which [`styled-components`](https://styled-components.com/) was utilized for theming.
+
+### Custom components
+
+Please check the [visual guide](https://github.com/GetStream/stream-chat-react-native/blob/vishal/v2-designs-docs/VisualGuide.md) which makes it easy to know which components can be customized.
