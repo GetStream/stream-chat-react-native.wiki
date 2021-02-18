@@ -200,9 +200,9 @@ Both the resulting reaction picker and reaction result can then utilize this add
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/StandardReactions.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedReactions.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/ModifiedReaction.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/StandardReactions.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/ModifiedReactions.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/ModifiedReaction.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -319,9 +319,9 @@ If you wanted to move the information about the sender to the top of the message
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/StandardFooter.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/NoFooter.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/HeaderAdded.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/StandardFooter.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/NoFooter.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/HeaderAdded.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -393,9 +393,9 @@ const SwipeableMessage = (
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/SwipingOpacity.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/SwipingOpen.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/SwipingTranslateX.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/SwipingOpacity.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/SwipingOpen.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/SwipingTranslateX.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -525,7 +525,7 @@ type MessageAction = {
         <li>threadReply</li>
       </ul>
     </td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/CustomEdit.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/CustomEdit.png'/></td>
   </tr>
   <tr></tr>
   <tr>
@@ -561,9 +561,9 @@ You can modify `MessageInput` in a large variety of ways. The type definitions f
 
 <table>
   <tr>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/SendButton.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/HasPickers.png'/></td>
-    <td align='center' width="33%"><img src='./screenshots/cookbook/NumberOfLines.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/SendButton.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/HasPickers.png'/></td>
+    <td align='center' width="33%"><img src='https://github.com/GetStream/stream-chat-react-native/tree/master/screenshots/cookbook/NumberOfLines.png'/></td>
   </tr>
   <tr></tr>
   <tr>
