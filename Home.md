@@ -2,11 +2,6 @@ Welcome to the stream-chat-react-native wiki!
 
 ## v3.0.0-beta.x
   - [Tutorial](https://github.com/GetStream/stream-chat-react-native/wiki/Tutorial-v3.0)
-  - [Usage](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0)
-    - [Installation](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0#installation)
-    - [Main Components](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0#components)
-    - [Theme](https://github.com/GetStream/stream-chat-react-native/wiki/Installation-and-usage---v3.0#customization)
-    - [Customize components (visual guide)](https://github.com/GetStream/stream-chat-react-native/wiki/Visual-guide-for-customising-components)
   - [Cookbook](https://github.com/GetStream/stream-chat-react-native/wiki/Cookbook-v3.0)
   - [Component reference](https://getstream.github.io/stream-chat-react-native/v3/)
 
