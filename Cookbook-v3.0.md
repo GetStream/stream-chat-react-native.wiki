@@ -1,5 +1,6 @@
 ## Content
   - [How to customize message component](#How-to-customize-message-component)
+  - [Message bubble with full width](#message-bubble-with-full-width)
   - [Message bubble with custom text styles & fonts](#Message-bubble-with-custom-text-styles-&-fonts)
   - [Message with custom reactions](#Message-with-custom-reactions)
   - [Instagram style double-tap reaction](#Instagram-style-double-tap-reaction)
@@ -98,6 +99,57 @@ If you want to customize only a specific part of `MessageSimple` component, you 
   MessageText={CustomTextComponent}
 >
 ```
+
+### Message bubble with full width 
+
+Because of richness of default message bubble (reactions, attachments, etc), we didn't want to add support this feature OOTB for the simplicity of maintainance. This is something that needs to themed on app level. Here is how you can implement full width message:
+
+```jsx
+
+import { vw } from 'stream-chat-react-native';
+
+const maxWidth = vw(100) - 72;
+const themeStyle = {
+  messageSimple: {
+    card: {
+      container: {
+        width: maxWidth,
+      },
+    },
+    content: {
+      container: {
+        width: maxWidth,
+      },
+      textContainer: {
+        width: maxWidth,
+        maxWidth: maxWidth,
+      },
+      wrapper: { width: maxWidth },
+    },
+    gallery: {
+      // -2 because of the 2px border
+      width: maxWidth - 2,
+    },
+    giphy: {
+      container: {
+        width: maxWidth,
+      },
+    },
+  },
+  // Override reply so the reuse of message style does not overflow text in the message input
+  reply: {
+    textContainer: {
+      maxWidth: undefined,
+      width: undefined,
+    },
+  },
+};
+
+<Chat style={themeStyle}>
+  ...
+</Chat>
+```
+
 ### Message bubble with custom text styles & fonts
 
 We use `react-native-simple-markdown` library internally in the `Message` component to render markdown content of the text. Thus styling text in the `Message` component requires a slightly different approach than styling just a single standard `Text` component in React Native.
