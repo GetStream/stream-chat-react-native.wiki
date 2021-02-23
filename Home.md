@@ -1,7 +1,7 @@
 Welcome to the stream-chat-react-native wiki!
 
 ## v3.0.0
-  - [Tutorial](https://github.com/GetStream/stream-chat-react-native/wiki/Tutorial-v3.0)
+  - [Tutorial](https://getstream.io/chat/react-native-chat/tutorial/)
   - [Cookbook](https://github.com/GetStream/stream-chat-react-native/wiki/Cookbook-v3.0)
   - [Component reference](https://getstream.github.io/stream-chat-react-native/v3/)
 
