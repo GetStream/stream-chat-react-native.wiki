@@ -39,7 +39,7 @@
 ### Add dependencies
 Install the required packages in your React Native project:
 
-`yarn add stream-chat-react-native@3.0.0-beta.2`
+`yarn add stream-chat-react-native`
 
 Stream Chat has a number of peer dependencies that are required to take advantage of all of the out of the box features. It is suggested you follow the install instructions for each package to ensure it is properly setup. Most if not all of the required packages now support auto-linking so setup should be minimal.
 
@@ -100,7 +100,7 @@ In current context, dependencies such as `react-native-document-picker`, `react-
 Stream Chat React Native is set up for parity on Expo, expo requires a different set of dependencies, in your project directory run:
 
 ```sh
-expo install stream-chat-expo@3.0.0-beta.2
+expo install stream-chat-expo
 expo install @react-native-community/netinfo expo-blur expo-document-picker expo-file-system expo-haptics expo-image-manipulator expo-image-picker expo-media-library expo-permissions expo-sharing react-native-gesture-handler react-native-reanimated react-native-safe-area-context react-native-svg`
 ```
 
