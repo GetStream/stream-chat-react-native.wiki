@@ -27,6 +27,8 @@
 
 - [Image upload takes too long. How can I fix it?](#image-upload-takes-too-long-how-can-i-fix-it)
 
+- [Show image picker and camera option for image picker](#show-image-picker-and-camera-option-for-image-picker)
+
 - [How can I override/intercept message actions such as edit, delete, reaction, reply? e.g. to track analytics](#how-can-i-overrideintercept-message-actions-such-as-edit-delete-reaction-reply-eg-to-track-analytics)
 
 - MessageInput customizations
@@ -1090,7 +1092,9 @@ registerNativeHandlers({
 });
 
 ```
+## Show image picker and camera option for image picker
 
+Please check this thread - https://github.com/GetStream/stream-chat-react-native/issues/514#issuecomment-787749960
 
 ## How can I override/intercept message actions such as edit, delete, reaction, reply? e.g. to track analytics
 
