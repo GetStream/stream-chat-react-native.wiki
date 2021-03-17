@@ -13,7 +13,7 @@
   - [Custom components](#custom-components)
 - [Faq](#faq)
   - [How to customize message component](#How-to-customize-message-component)
-    - [Message bubble with custom text styles & fonts](#Message-bubble-with-custom-text-styles-&-fonts)
+    - [Message bubble with custom text styles & fonts](#message-bubble-with-custom-text-styles--fonts)
     - [Message bubble with full width](#message-bubble-with-full-width)
     - [Message with custom reactions](#Message-with-custom-reactions)
     - [Instagram style double-tap reaction](#Instagram-style-double-tap-reaction)
@@ -638,6 +638,29 @@ If you want to customize only a specific part of `MessageSimple` component, you 
 We use `react-native-simple-markdown` library internally in the `Message` component to render markdown content of the text. Thus styling text in the `Message` component requires a slightly different approach than styling just a single standard `Text` component in React Native.
 
 In the theme there are multiple text types such as replies and emoji-only messages that have the associated type `MarkdownStyle`, for the main message text this falls in `messageSimple -> content -> markdown` within `theme`. To modify the style of the markdown, text styles can be provided for each of the markdown sub-components that are applied based on text parsing.
+
+```jsx
+const themeStyle = {
+  messageSimple: {
+    content: {
+      markdown: {
+        heading1: {
+          color: 'pink',
+        },
+        inlineCode: {
+          fontSize: 10
+        }
+      },
+    },
+  },
+};
+
+<Chat style={themeStyle}>
+  ...
+</Chat>
+```
+
+Following markdown keys are available for styling:
 
 ```typescript
 export type MarkdownStyle = Partial<{
