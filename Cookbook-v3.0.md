@@ -15,11 +15,15 @@
   - [How to customize message component](#How-to-customize-message-component)
     - [Message bubble with custom text styles & fonts](#message-bubble-with-custom-text-styles--fonts)
     - [Message bubble with full width](#message-bubble-with-full-width)
+    - [Message bubble without border](#message-bubble-without-border)
     - [Message with custom reactions](#Message-with-custom-reactions)
     - [Instagram style double-tap reaction](#Instagram-style-double-tap-reaction)
     - [Slack style messages all on the left side](#Slack-style-messages-all-on-the-left-side)
     - [Message bubble with name of sender](#Message-bubble-with-name-of-sender)
     - [Swipe message left to delete and right to reply](#Swipe-message-left-to-delete-and-right-to-reply)
+  - [How to customize message actions](#how-to-customize-message-actions)
+    - [Partially remove some message actions](#partially-remove-some-message-actions)
+    - [Add a new custom message action](#add-a-new-custom-message-action)
   - [Message list for livestreaming video](#Message-list-for-livestreaming-video)
   - [How to build custom attachment](#how-to-build-custom-attachment)
     - [Location sharing example](#location-sharing-example)
@@ -760,6 +764,35 @@ const themeStyle = {
 </Chat>
 ```
 
+### Message bubble without border
+
+Simple style customization using theme object, does the trick:
+
+```jsx
+const themeStyle = {
+  messageSimple: {
+      content: {
+        container: {
+          borderWidth: 0,
+        },
+        containerInner: {
+          borderWidth: 0,
+        },
+        deletedContainerInner: {
+          borderWidth: 0,
+        },
+        textContainer: {
+          borderWidth: 0,
+        },
+      }
+  }
+};
+
+<Chat style={themeStyle}>
+  ...
+</Chat>
+```
+
 ### Message with custom reactions
 
 To add custom reactions you need to use the `supportedReactions` prop on `Channel`. `supportedReactions` is an array of `ReactionData`. The default `supportedReactions` array contains 5 reactions.
@@ -1137,6 +1170,88 @@ import { Chat, Channel, MessageList } from 'stream-chat-react-native';
   </View>
 </SafeAreaView>
 ```
+
+### How to customize message actions
+
+_[supported since `v3.1.0`]_
+
+Message actions pop up in message overlay, when you longpress a message. We have provided a granular control over these actions.
+
+`Channel` component accepts a prop called - `messageActions`. You can use this prop as a callback function to render message actions selectively. Array of actions returned by this function, will be rendered in message overlay (on long press).
+
+By default we render following message actions:
+
+- edit message
+- delete message
+- block user
+- reply
+- thread reply
+- copy message
+- flag message
+
+#### Partially remove some message actions
+
+e.g., if you only want to keep "copy message" and "delete message", here is how you do it:
+
+  ```jsx
+  <Channel
+    messageActions={({
+      blockUser, // MessageAction | null;
+      canModifyMessage, // boolean;
+      copyMessage, // MessageAction | null;
+      deleteMessage, // MessageAction | null;
+      editMessage, // MessageAction | null;
+      error, // boolean;
+      flagMessage, // MessageAction | null;
+      isMyMessage, // boolean;
+      isThreadMessage, // boolean;
+      message, // MessageType<At, Ch, Co, Ev, Me, Re, Us>;
+      messageReactions, // boolean;
+      muteUser, // MessageAction | null;
+      reply, // MessageAction | null;
+      retry, // MessageAction | null;
+      threadReply, // MessageAction | null;
+      repliesEnabled?, // boolean;
+    }) => (
+      // You can also use `isMyMessage` boolean flag to decide which actions to render for
+      // sent messages vs received messages.
+      [
+        copyMessage,
+        deleteMessage
+      ]
+    )}
+  >
+    {/** MessageList and MessageInput component here */}
+  </Channel>
+  ```
+
+#### Add a new custom message action
+
+E.g., let's suppose you want to introduce a new message action - "Pin Message"
+
+  ```jsx
+  <Channel
+    messageActions={({
+      message, // MessageType<At, Ch, Co, Ev, Me, Re, Us>;
+      copyMessage, // MessageAction | null
+    }) => (
+      [
+        copyMessage,
+        {
+          action: () => {
+            client.pinMessage(message);
+          };
+          title: "Pin Message";
+          icon: PinIcon; // Use some SVG icon here | Optional
+          titleStyle: { color: 'blue', fontSize: 13 }; // StyleProp<TextStyle> | Optional
+        }
+      ]
+    )}
+  >
+    {/** MessageList and MessageInput component here */}
+  </Channel>
+  ```
+
 
 ### How to build custom attachment
 
