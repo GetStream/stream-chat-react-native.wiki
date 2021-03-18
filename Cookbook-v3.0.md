@@ -1773,12 +1773,20 @@ Usually you want to receive push notification when your app is in the background
 To handle this case you have to manually break the WS connection when your app is closed.
 
 ```js
+// >= stream-chat@3.5.1
+await client.closeConnection();
+
+// < stream-chat@3.5.1
 await client.wsConnection.disconnect();
 ```
 
 And when app is re-opened (brought to foreground) you need to re-establish the connection.
 
 ```js
+// >= stream-chat@3.5.1
+await client.openConnection();
+
+// < stream-chat@3.5.1
 await client._setupConnection();
 ```
 
