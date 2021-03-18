@@ -30,7 +30,7 @@
   - [Keyboard](#Keyboard)
   - [How to modify the underlying `FlatList` of `MessageList` or `ChannelList`](#How-to-modify-the-underlying-FlatList-of-MessageList-or-ChannelList)
   - [Image compression](#Image-compression)
-  - [Override or intercept message actions (edit, delete, reaction, reply, etc.)](#Override-or-intercept-message-actions-(edit,-delete,-reaction,-reply,-etc.))
+  - [Override or intercept message actions (edit, delete, reaction, reply, etc.)](#override-or-intercept-message-actions-edit-delete-reaction-reply-etc)
   - [How to change the layout of `MessageInput` component](#How-to-change-the-layout-of-MessageInput-component)
   - [Disable autocomplete feature on input (mentions and commands)](#Disable-autocomplete-feature-on-input-(mentions-and-commands))
   - [Push Notifications](#Push-Notifications)
