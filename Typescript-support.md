@@ -1,4 +1,4 @@
-As of version `2.0.0` `stream-chat-react-native` has been converted to TypeScript. The `stream-chat-js` library was converted to typescript in version `2.0.0` as well. These upgrades not only provide improved type safety but also allow through the use of [generics](https://www.typescriptlang.org/docs/handbook/generics.html) for user provided typings to be passed to server responses, custom components, filters, etc.
+As of version `2.0.0` `stream-chat-react-native` has been converted to TypeScript. The `stream-chat-js` library was converted to typescript in version `2.0.0` as well. These upgrades not only provide improved type safety but also allow through the use of [generics](https://www.typescriptlang.org/docs/handbook/2/generics.html) for user provided typings to be passed to server responses, custom components, filters, etc.
 
 In many cases TypeScript can use [inference](https://www.typescriptlang.org/docs/handbook/type-inference.html) from a provided prop to infer the generics used. It is therefore important that the proper generics be applied to the `stream-chat-js` client when it is instantiated. The [documentation on `stream-chat-js` TypeScript](https://github.com/GetStream/stream-chat-js#typescript-v2xx) has examples of how this can be done in detail. The client takes seven optional generics that correspond to the seven customizable fields that currently exist in `stream-chat-js`.
 
@@ -57,7 +57,7 @@ type DefaultUserType = Record<string, unknown> & {
 };
 ```
 
-The [TypeScript Example App](./examples/TypeScriptMessaging/App.tsx) shows how to apply the generics to many of the components in the SDK. Core to understanding this usage is how generics [can be applied to JSX elements](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html#generic-type-arguments-in-jsx-elements).
+The [TypeScript Example App](https://github.com/GetStream/stream-chat-react-native/blob/master/examples/TypeScriptMessaging/App.tsx) shows how to apply the generics to many of the components in the SDK. Core to understanding this usage is how generics [can be applied to JSX elements](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-9.html#generic-type-arguments-in-jsx-elements).
 
 In many cases the use of a single prop such as `client` or `channel` allows TypeScript to infer the generics on an element. In this case `LocalAttachmentType` is inferred from `channel` and passed to the props type for a custom Attachment component.
 
