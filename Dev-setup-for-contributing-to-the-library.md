@@ -1,3 +1,27 @@
+## >= 3.0.0
+
+If you are looking to contribute to this repository, you will first want to test your changes locally. Here is how you can do it:
+
+1. Fork the repository ([ref](https://help.github.com/en/github/getting-started-with-github/fork-a-repo))
+2. Clone your forked repository on your machine
+
+```
+git clone https://github.com/{github-user-id}/stream-chat-react-native.git
+```
+
+3. Open example app
+
+```
+cd stream-chat-react-native;
+yarn link;
+cd examples/TypescriptMessaging;
+yarn link stream-chat-react-native;
+yarn;
+npx pod-install;
+npx react-native run-ios # npx react-native run-android
+```
+
+## < 3.0.0
 If you are looking to contribute to this repository, you will first want to test your changes locally. Here is how you can do it:
 
 1. Fork the repository ([ref](https://help.github.com/en/github/getting-started-with-github/fork-a-repo))
