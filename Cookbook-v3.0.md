@@ -1770,6 +1770,8 @@ The auto-complete trigger settings by default include `/`, `@`, and `:` for slas
 #### Caveats
 Usually you want to receive push notification when your app is in the background. When your app is closed (not quit) the WS connection stays active for approximately 15-20 seconds; after which the system will break the connection automatically. For these 15-20 seconds you won't receive any push notifications since the WS is still active.
 
+> **NOTE** If you are using [`stream-chat-react-native>=3.2.0`](https://github.com/GetStream/stream-chat-react-native/releases/tag/v3.2.0), you don't need to add following change. We handle this OOTB within Chat component.
+
 To handle this case you have to manually break the WS connection when your app is closed.
 
 ```js
