@@ -870,43 +870,49 @@ To complete the Instagram feel, setting the `OverlayReactionList` component to a
 ```tsx
 const lastTap = React.useRef<number | null>(null);
 const timeOut = React.useRef<NodeJS.Timeout | null>(null);
-const handleDoubleTap = (
-  _: GestureResponderEvent,
-  defaultTap?: () => void,
-) => {
+
+const handleDoubleTap = ({
+  defaultHandler,
+}) => {
   const now = Date.now();
-  if (lastTap.current && now - lastTap.current < 500) {
+  console.log(now, lastTap.current)
+  if (lastTap.current && now - lastTap.current < 510) {
     if (timeOut.current) {
       clearTimeout(timeOut.current);
     }
   } else {
     lastTap.current = now;
     timeOut.current = setTimeout(() => {
-      if (defaultTap) {
-        defaultTap();
+      if (defaultHandler) {
+        defaultHandler();
       }
-    }, 500);
+    }, 510);
   }
 };
 
-const onLongPressMessage = () => {
+const onDoubleTapMessage = ({
+  actionHandlers
+}) => {
+  actionHandlers?.toggleReaction('love')
+};
+
+const onLongPressMessage = ({
+  defaultHandler,
+}) => {
+  console.log('onLongPress')
   if (timeOut.current) {
     clearTimeout(timeOut.current);
+    defaultHandler()
   }
 };
 
 <Channel
   channel={channel}
   keyboardVerticalOffset={headerHeight}
-  onDoubleTapMessage={(_message, handleReactionDoubleTap) =>
-    if (handleReactionDoubleTap) {
-      handleReactionDoubleTap('stream')
-    }
-  }
-  onLongPressMessage={onLongPressMessage}
+  onDoubleTapMessage={onDoubleTapMessage}
   onPressInMessage={handleDoubleTap}
+  onLongPressMessage={onLongPressMessage}
   OverlayReactionList={() => null}
-  supportedReactions={[{ type: 'stream', Icon: StreamReaction }]}
   thread={thread}
 >
 ```
