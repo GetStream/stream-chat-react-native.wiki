@@ -1573,6 +1573,7 @@ e.g., if you only want to keep "copy message" and "delete message", here is how 
       canModifyMessage, // boolean;
       copyMessage, // MessageAction | null;
       deleteMessage, // MessageAction | null;
+      dismissOverlay, // function
       editMessage, // MessageAction | null;
       error, // boolean;
       flagMessage, // MessageAction | null;
@@ -1607,12 +1608,14 @@ E.g., let's suppose you want to introduce a new message action - "Pin Message"
     messageActions={({
       message, // MessageType<At, Ch, Co, Ev, Me, Re, Us>;
       copyMessage, // MessageAction | null
+      dismissOverlay,
     }) => (
       [
         copyMessage,
         {
           action: () => {
             client.pinMessage(message);
+            dismissOverlay();
           };
           title: "Pin Message";
           icon: PinIcon; // Use some SVG icon here | Optional
