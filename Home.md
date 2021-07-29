@@ -1,3 +1,11 @@
+-------------------------------------------------
+
+🚨  **This wiki has been deprecated and will not be maintained here onwards** 🚨
+
+Please refer to our latest documentation on website - https://getstream.io/chat/docs/sdk/reactnative/ 🚀
+
+-------------------------------------------------
+
 Welcome to the stream-chat-react-native wiki!
 
 ## v3.0.0
