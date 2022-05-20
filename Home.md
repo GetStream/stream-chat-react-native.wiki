@@ -1,8 +1,8 @@
 -------------------------------------------------
 
-🚨  **This wiki has been deprecated and will not be maintained here onwards** 🚨
+# 🚨 This wiki has been deprecated and will not be maintained here onwards 🚨
 
-Please refer to our latest documentation on website - https://getstream.io/chat/docs/sdk/reactnative/ 🚀
+## Please refer to our latest documentation on website - https://getstream.io/chat/docs/sdk/reactnative/ 🚀
 
 -------------------------------------------------
 
