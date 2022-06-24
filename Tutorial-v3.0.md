@@ -1,3 +1,5 @@
+# 🔴 This tutorial is deprecated, please check our new [tutorial](https://getstream.io/chat/react-native-chat/tutorial/) 🔴</h1>
+
 ## Setup
 
 Make sure that
